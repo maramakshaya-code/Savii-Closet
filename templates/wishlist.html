@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">SAVED FOR LATER</p>
+    <h1>Your wishlist</h1>
+    <p>Your saved styles on this device.</p>
+</section>
+
+<div id="wishlist-items" class="product-grid">
+    {% for p in products %}
+    <div data-wish-item="{{ p.id }}">
+        {% include "_product_card.html" %}
+    </div>
+    {% endfor %}
+</div>
+
+<p id="wishlist-empty" class="empty" style="display:none;">
+    Your wishlist is empty. Tap the heart on a dress to save it.
+</p>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    const items = document.querySelectorAll("[data-wish-item]");
+    const empty = document.getElementById("wishlist-empty");
+
+    function updateWishlist() {
+        let saved = [];
+        try {
+            saved = JSON.parse(localStorage.getItem("savii-wishlist") || "[]");
+        } catch (e) {
+            saved = [];
+        }
+
+        let visible = 0;
+
+        items.forEach(item => {
+            const id = Number(item.dataset.wishItem);
+            const isSaved = saved.includes(id);
+            item.style.display = isSaved ? "" : "none";
+
+            const button = item.querySelector("[data-wish]");
+            if (button) {
+                button.textContent = isSaved ? "\u2665" : "\u2661";
+            }
+
+            if (isSaved) visible++;
+        });
+
+        empty.style.display = visible ? "none" : "";
+    }
+
+    updateWishlist();
+
+    document.addEventListener("click", function (event) {
+        if (event.target.closest("#wishlist-items [data-wish]")) {
+            updateWishlist();
+        }
+    });
+})();
+</script>
+{% endblock %}

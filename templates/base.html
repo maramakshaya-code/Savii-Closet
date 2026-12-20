@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Savii Closet{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}"></head>
+<body><div class="topline">FASHION • STYLE • YOU</div><header class="site-header"><a class="brand" href="{{ url_for('home') }}"><img class="brand-logo" src="{{ url_for('static',filename='images/savii-closet-logo.webp') }}" alt="Savii Closet — Fashion, Style, You"></a><nav><a href="{{ url_for('home') }}">Home</a><a href="{{ url_for('dresses') }}">Dresses</a><a href="{{ url_for('wishlist') }}">Wishlist</a><a href="{{ url_for('dresses') }}">Collections</a></nav><a class="nav-cta" href="{{ url_for('dresses') }}">Explore styles</a></header>
+{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flashes">{% for category,message in messages %}<p class="{{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<div class="savii-assistant" id="saviiAssistant">
+ <button class="savii-assistant-toggle" id="saviiAssistantToggle" type="button">Ask Savii ✨</button>
+ <section class="savii-assistant-panel" id="saviiAssistantPanel" hidden aria-label="Savii Fashion Assistant">
+  <div class="savii-assistant-head"><div><strong>Ask Savii</strong><small>Fashion assistant · Telugu & English</small></div><button type="button" id="saviiAssistantClose" aria-label="Close">×</button></div>
+  <label class="savii-assistant-language" for="saviiAssistantLanguage">Language / భాష</label>
+  <select id="saviiAssistantLanguage"><option value="te">తెలుగు</option><option value="en" selected>English</option></select>
+  <div class="savii-assistant-messages" id="saviiAssistantMessages" aria-live="polite"><p class="savii-assistant-bot">Hi! I’m Savii. Ask about dresses, sizes, colours or budget. Type or use the microphone.</p></div>
+  <div class="savii-assistant-controls"><input id="saviiAssistantInput" maxlength="1200" placeholder="Ask about dresses..." autocomplete="off"><button id="saviiAssistantSend" type="button">Send</button></div>
+  <div class="savii-assistant-voice"><button id="saviiAssistantMic" type="button">🎙 Speak</button><label><input type="checkbox" id="saviiAssistantSpeak" checked> Read replies aloud</label><small id="saviiAssistantVoiceStatus">Chrome recommended for voice input.</small></div>
+ </section>
+</div>
+<footer><div class="brand footer-brand"><img class="brand-logo footer-logo" src="{{ url_for('static',filename='images/savii-closet-logo.webp') }}" alt="Savii Closet — Fashion, Style, You"></div><p>Style that feels like you.</p><small>© {{ 2026 }} Savii Closet</small></footer><script src="{{ url_for('static',filename='js/main.js') }}"></script>{% block scripts %}{% endblock %}</body></html>

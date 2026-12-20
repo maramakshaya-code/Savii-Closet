@@ -124,7 +124,7 @@ def allowed_file(filename):
 
 @app.context_processor
 def inject_globals():
-    return {"site_name":"Savii Closet", "tagline":"FASHION â€¢ STYLE â€¢ YOU"}
+    return {"site_name":"Savii Closet", "tagline":"FASHION ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ STYLE ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ YOU"}
 
 @app.route("/")
 def home():
@@ -403,6 +403,7 @@ def assistant():
     }
 
     requested_category = None
+    requested_size = None
 
     for category, aliases in category_aliases.items():
         if any(

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}First Owner Setup | Savii Closet{% endblock %}
+
+{% block content %}
+<section class="login-wrap">
+    <div class="login-card">
+        <p class="eyebrow">PRIVATE OWNER SETUP</p>
+        <h1>Create Owner Account</h1>
+        <p>Register the first boutique administrator.</p>
+
+        <form method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Setup Code</label>
+            <input type="password" name="setup_code" required>
+
+            <label>Full Name</label>
+            <input name="name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Username</label>
+            <input name="username" required>
+
+            <label>Password (minimum 10 characters)</label>
+            <input type="password" name="password" minlength="10" required>
+
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password" minlength="10" required>
+
+            <button class="button" type="submit">Create Owner Account</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

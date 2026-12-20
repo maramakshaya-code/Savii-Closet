@@ -192,6 +192,50 @@ def admin_login():
             return redirect(url_for("admin_dashboard"))
         flash("Invalid username or password.", "error")
     return render_template("admin/login.html")
+@app.route("/admin/first-setup", methods=["GET", "POST"])
+def admin_first_setup():
+    if Admin.query.count() > 0:
+        return "Owner setup is already completed.", 403
+
+    setup_code = app.config.get("OWNER_SETUP_CODE", "")
+    if not setup_code:
+        return "Owner setup is unavailable.", 404
+
+    if request.method == "POST":
+        entered_code = request.form.get("setup_code", "")
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+        confirm_password = request.form.get("confirm_password", "")
+
+        if not secrets.compare_digest(entered_code, setup_code):
+            flash("Invalid setup code.", "error")
+        elif not all([name, email, username, password]):
+            flash("Please fill all fields.", "error")
+        elif len(password) < 10:
+            flash("Password must be at least 10 characters.", "error")
+        elif password != confirm_password:
+            flash("Passwords do not match.", "error")
+        elif Admin.query.filter(
+            (Admin.username == username) | (Admin.email == email)
+        ).first():
+            flash("Username or email already exists.", "error")
+        else:
+            owner = Admin(
+                name=name,
+                email=email,
+                username=username,
+                role="owner",
+                active=True
+            )
+            owner.set_password(password)
+            db.session.add(owner)
+            db.session.commit()
+            flash("Owner account created. Please log in.", "success")
+            return redirect(url_for("admin_login"))
+
+    return render_template("admin/first_setup.html")
 
 @app.route("/admin/logout")
 @login_required

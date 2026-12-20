@@ -1,87 +1,135 @@
-# Savii Closet – Boutique Catalogue & Enquiry Platform
+# Savii Closet 👗
 
-This is a new, clean Flask project for the Savii Closet customer catalogue and private admin area.
+### FASHION • STYLE • YOU
 
-## What is implemented in this project
-- Separate public customer website and private `/admin` area.
-- Owner account creation through a one-time setup code (`flask --app app create-owner`).
-- Admin login, password hashing, CSRF protection and role checks.
-- Owner can create Partner Admin accounts. Partner Admins can manage the operational catalogue.
-- Owner/Partner account username and password update with current-password verification.
-- Public catalogue, categories, search, size/colour filters, sorting and individual dress pages.
-- Multiple image upload per dress; first image becomes the main catalogue image.
-- Customer enquiry form with name, phone, contact address (contact only), size, colour, quantity and optional message.
-- Admin enquiry list and status management.
-- Basic dashboard notification records, stock overview and activity log.
-- Local wishlist foundation and product share action.
-- Responsive burgundy / gold / ivory boutique design with subtle gold glow.
+Savii Closet is a modern online dress catalogue designed for a women's fashion boutique. It helps customers explore available collections, discover their favourite styles, and send product enquiries easily.
 
-## Important feature scope (read before production)
-The app is a working local foundation, not yet a fully production-integrated commerce platform.
-- Live chat is not implemented yet.
-- The assistant endpoint currently uses a safe catalogue-search fallback; it is not connected to a real AI model.
-- WhatsApp Cloud API delivery is not implemented yet.
-- Browser push notifications/service worker are not implemented yet (dashboard notification records are stored).
-- Email delivery, Cloudinary image hosting, advanced staff permissions, full enquiry cart submission, per-image delete/main-image controls, password reset by email and production deployment hardening remain to be configured/implemented.
-- The Owner setup is CLI-based in this build, not a public registration page. This avoids exposing owner registration to visitors.
-- Partner accounts are created by the Owner; share initial credentials securely and have the partner change their password after first login.
-- For production, use PostgreSQL, Cloudinary or another durable image store, HTTPS, a production WSGI server, backups, rate limiting, secure secrets and a WebSocket-capable host if adding live chat.
+## ✨ Features
 
-## Windows setup
-Open PowerShell in the extracted project folder:
+### Customer Experience
+- Browse available dresses and collections.
+- Explore products by category.
+- View dress images, prices, sizes and colours.
+- Search and discover dresses.
+- Add dresses to your wishlist.
+- Share dress details.
+- Send product enquiries.
+- Chat with the Savii fashion assistant.
 
-```powershell
-py -3.12 -m venv venv
-.\venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-Copy-Item .env.example .env
-notepad .env
+### Admin Dashboard
+- Secure admin login.
+- Add, edit and delete dresses.
+- Upload multiple product images.
+- Manage prices, sizes, colours and stock.
+- Mark products as sold out.
+- View and manage customer enquiries.
+- Manage boutique catalogue information.
+
+## 🛠️ Technologies Used
+
+- Python
+- Flask
+- Flask-SQLAlchemy
+- HTML5
+- CSS3
+- JavaScript
+- SQLite
+
+## 🚀 Run Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/maramakshaya-code/Savii-Closet.git
 ```
 
-Set a long random `FLASK_SECRET_KEY` and your own private `OWNER_SETUP_CODE`. Do not share either value. Keep the default local database setting for now.
+### 2. Open the project folder
 
-Initialize tables and default categories:
+```bash
+cd Savii-Closet
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate the environment
+
+Windows PowerShell:
 
 ```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 5. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Configure environment variables
+
+Create a `.env` file using `.env.example` as a reference. Configure your own secret key and required settings.
+
+### 7. Initialize the database
+
+```bash
 flask --app app init-db
 ```
 
-Create the first Owner account:
+### 8. Start the application
 
-```powershell
-flask --app app create-owner
-```
-
-Enter the exact setup code from `.env` when prompted. The password prompt is hidden while typing; this is normal.
-
-Run the website:
-
-```powershell
+```bash
 python app.py
 ```
 
-Open `http://127.0.0.1:5000` for customers.
-Open `http://127.0.0.1:5000/admin/login` for authorised admins.
+Open your browser:
 
-## Uploading dresses
-Admin login → Products → Add dress. Fill details, select multiple photos in the file picker, and save. The first selected photo is used on the catalogue card; all uploaded photos appear in the dress gallery.
+`http://127.0.0.1:5000`
 
-## Image limits
-Accepted: JPG, JPEG, PNG, WebP. Maximum request size: 12 MB.
+## 🔐 Security
 
-## Safety
-Never commit `.env`, passwords, customer contact details, or uploaded customer/business data to GitHub.
+- Environment secrets are excluded from Git.
+- Database files are excluded from Git.
+- Admin access is protected.
+- Never upload your real `.env` file or private credentials.
 
-## Savii AI Fashion Assistant (Telugu + English)
+## 💳 Payment Information
 
-The customer site includes an Ask Savii widget with text chat, browser microphone input, and spoken replies. Chrome is recommended for microphone input. Telugu speech output depends on the voices installed on the visitor's device/browser.
+Savii Closet is designed as a product catalogue and enquiry platform. It does not include online payments or checkout.
 
-To enable real AI answers, add an API key to your private `.env` file:
+## 📁 Project Structure
 
-```env
-OPENAI_API_KEY=your_private_api_key
-OPENAI_MODEL=gpt-4o-mini
+```text
+Savii-Closet/
+├── app.py
+├── requirements.txt
+├── README.md
+├── .env.example
+├── instance/
+├── static/
+│   ├── css/
+│   ├── images/
+│   ├── js/
+│   └── uploads/
+└── templates/
+    ├── admin/
+    ├── _product_card.html
+    ├── base.html
+    ├── home.html
+    ├── dresses.html
+    ├── dress_detail.html
+    └── wishlist.html
 ```
 
-Restart Flask after editing `.env`. The key stays server-side. Without a key, the assistant provides limited catalogue matching, not full AI. API usage may incur charges. Never commit `.env` to GitHub.
+## 👑 About
+
+Savii Closet brings fashion collections and boutique shopping enquiries together in one convenient online experience.
+
+**FASHION • STYLE • YOU**
+
+---
+
+© Savii Closet. All rights reserved.
